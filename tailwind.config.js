@@ -8,23 +8,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#121212',
-        surface: '#1c1c1c',
+        background: '#ffffff',
+        surface: '#fbfbfb',
+        'kite-blue': '#387ed1',
+        'kite-orange': '#ff5722',
+        'profit': '#4caf50',
+        'loss': '#df5148',
         'terminal-green': '#4caf50',
         'terminal-red': '#df5148',
-        'terminal-blue': '#4184f3',
+        'terminal-blue': '#387ed1',
         'terminal-orange': '#ff9800',
         primary: {
-          500: '#4184f3',
-          600: '#3367d6',
+          500: '#387ed1',
+          600: '#2c64a7',
         },
+        slate: {
+          400: '#9b9b9b',
+          500: '#666666',
+          600: '#444444',
+          700: '#333333',
+        }
       },
       borderColor: {
-        DEFAULT: '#2a2a2a',
-        'panel': '#2a2a2a',
+        DEFAULT: '#eeeeee',
+        'panel': '#eeeeee',
       },
       backgroundColor: {
-        'panel': '#2a2a2a',
+        'panel': '#fbfbfb',
+        'kite-blue': '#387ed1',
       },
       fontSize: {
         'xxs': '0.65rem',

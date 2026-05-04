@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @layer base {
   body {
-    @apply bg-background text-slate-200 antialiased;
+    @apply bg-background text-slate-700 antialiased;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
@@ -27,27 +27,27 @@
   }
 
   .terminal-table th {
-    @apply py-2 px-3 text-slate-500 font-medium border-b border-panel;
+    @apply py-3 px-4 text-slate-500 font-medium border-b border-panel text-xs uppercase tracking-wider;
   }
 
   .terminal-table td {
-    @apply py-2 px-3 border-b border-panel/50;
+    @apply py-3 px-4 border-b border-panel text-sm text-slate-600;
   }
 
   .input-compact {
-    @apply bg-surface border border-panel rounded py-1 px-2 text-xs focus:outline-none focus:border-terminal-blue transition-colors;
+    @apply bg-white border border-panel rounded py-2 px-3 text-sm focus:outline-none focus:border-primary-500 transition-colors;
   }
 
   .btn-buy {
-    @apply bg-terminal-blue hover:bg-blue-600 text-white text-xs font-bold py-2 px-4 rounded transition-colors;
+    @apply bg-kite-blue hover:bg-blue-600 text-white text-xs font-bold py-2 px-4 rounded transition-colors shadow-sm;
   }
 
   .btn-sell {
-    @apply bg-terminal-red hover:bg-red-600 text-white text-xs font-bold py-2 px-4 rounded transition-colors;
+    @apply bg-kite-orange hover:bg-orange-600 text-white text-xs font-bold py-2 px-4 rounded transition-colors shadow-sm;
   }
 
   .tab-active {
-    @apply border-b-2 border-terminal-blue text-terminal-blue;
+    @apply border-b-2 border-kite-blue text-kite-blue font-semibold;
   }
 
   .scrollbar-hide::-webkit-scrollbar {

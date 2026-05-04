@@ -5,9 +5,9 @@ const Card = ({ className, children, border = true, hover = false }) => {
   return (
     <div
       className={twMerge(
-        'rounded bg-surface p-4',
+        'rounded-lg bg-white p-4',
         border && 'border border-panel',
-        hover && 'hover:border-slate-700 cursor-pointer transition-all',
+        hover && 'hover:shadow-md cursor-pointer transition-all duration-200',
         className
       )}
     >

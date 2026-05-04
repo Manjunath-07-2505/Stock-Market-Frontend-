@@ -62,11 +62,11 @@ const News = () => {
     <div className="space-y-8 animate-fade-in">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <Newspaper className="text-primary-500" size={32} />
+          <h1 className="text-xl font-medium text-slate-700 flex items-center gap-3">
+            <Newspaper className="text-kite-blue" size={24} />
             Market News & Sentiment
           </h1>
-          <p className="text-slate-400 mt-2">Stay updated with the latest market news and AI-driven sentiment analysis.</p>
+          <p className="text-slate-400 text-sm mt-1">Stay updated with the latest market news and AI-driven sentiment analysis.</p>
         </div>
       </div>
 
@@ -75,10 +75,10 @@ const News = () => {
           <Card key={item.id} hover className="flex flex-col gap-4">
             <div className="flex justify-between items-start">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-widest text-primary-400 px-2 py-0.5 bg-primary-500/10 rounded border border-primary-500/20">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-kite-blue px-2 py-0.5 bg-blue-50 rounded border border-blue-100">
                   {item.source}
                 </span>
-                <span className="text-xs text-slate-500 flex items-center gap-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1">
                   <Calendar size={12} /> {item.time}
                 </span>
               </div>
@@ -87,24 +87,24 @@ const News = () => {
               </div>
             </div>
             
-            <h2 className="text-lg font-bold text-white group-hover:text-primary-400 transition-colors cursor-pointer">
+            <h2 className="text-lg font-medium text-slate-700 group-hover:text-kite-blue transition-colors cursor-pointer leading-tight">
               {item.title}
             </h2>
             
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-500 leading-relaxed">
               {item.summary}
             </p>
             
-            <div className="mt-auto pt-4 border-t border-white/5 flex justify-between items-center">
+            <div className="mt-auto pt-4 border-t border-panel flex justify-between items-center">
               <div className="flex gap-4">
-                <button className="text-xs text-slate-500 hover:text-white flex items-center gap-1 transition-colors">
+                <button className="text-xs text-slate-400 hover:text-kite-blue flex items-center gap-1 transition-colors">
                   <MessageSquare size={14} /> 24 Comments
                 </button>
-                <span className="text-xs text-slate-500 flex items-center gap-1">
-                   Impact: <span className={item.impact === 'High' ? 'text-primary-400 font-bold' : 'text-slate-400'}>{item.impact}</span>
+                <span className="text-xs text-slate-400 flex items-center gap-1">
+                   Impact: <span className={item.impact === 'High' ? 'text-kite-blue font-bold' : 'text-slate-400'}>{item.impact}</span>
                 </span>
               </div>
-              <button className="text-primary-400 hover:text-primary-300 transition-colors">
+              <button className="text-slate-400 hover:text-kite-blue transition-colors">
                 <ExternalLink size={16} />
               </button>
             </div>
@@ -112,10 +112,12 @@ const News = () => {
         ))}
       </div>
       
-      <Card className="bg-primary-900/10 border-primary-500/20 p-8 text-center">
-        <h3 className="text-xl font-bold text-white mb-2">Want more personalized news?</h3>
-        <p className="text-slate-400 mb-6 max-w-lg mx-auto text-sm">Our AI can curate news specifically for the stocks in your portfolio and watchlist. Enable smart notifications now.</p>
-        <button className="btn-primary">Enable AI Curation</button>
+      <Card className="bg-slate-50 border-panel p-10 text-center">
+        <h3 className="text-lg font-medium text-slate-700 mb-2">Want more personalized news?</h3>
+        <p className="text-slate-500 mb-6 max-w-lg mx-auto text-sm leading-relaxed">Our AI can curate news specifically for the stocks in your portfolio and watchlist. Enable smart notifications now.</p>
+        <button className="bg-kite-blue text-white px-8 py-2.5 rounded font-bold text-xs hover:bg-blue-600 shadow-sm transition-all">
+          ENABLE AI CURATION
+        </button>
       </Card>
     </div>
   );

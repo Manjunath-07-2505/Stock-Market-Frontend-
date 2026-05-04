@@ -1,28 +1,52 @@
 import React from 'react';
-import { Search, Bell } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import { Bell } from 'lucide-react';
 import UserProfile from './UserProfile';
 
 const Navbar = () => {
+  const navLinks = [
+    { name: 'Dashboard', path: '/dashboard' },
+    { name: 'Orders', path: '/orders' },
+    { name: 'Holdings', path: '/portfolio' },
+    { name: 'Positions', path: '/positions' },
+    { name: 'Bids', path: '/bids' },
+    { name: 'Funds', path: '/funds' },
+  ];
+
   return (
-    <header className="h-16 border-b border-panel glass sticky top-0 z-30 px-8 flex items-center justify-between">
-      <div className="w-96">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-          <input
-            type="text"
-            placeholder="Search stocks, indices, etc..."
-            className="w-full bg-white/5 border border-panel rounded-full py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200"
-          />
-        </div>
+    <header className="h-[60px] border-b border-slate-100 bg-white sticky top-0 z-30 px-6 flex items-center justify-between">
+      {/* Left: Logo */}
+      <div className="flex items-center gap-10">
+        <img 
+          src="/logo_white.png" 
+          alt="" 
+          className="w-12 h-12 object-contain"
+        />
       </div>
 
-      <div className="flex items-center gap-4">
-        <button className="p-2 hover:bg-white/5 rounded-full text-slate-400 hover:text-white transition-colors relative">
-          <Bell size={20} />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-primary-500 rounded-full border-2 border-[#121212]"></span>
-        </button>
-        <div className="h-8 w-[1px] bg-white/10 mx-2"></div>
-        <UserProfile name="Manjunatha R" role="Pro Trader" />
+      {/* Middle/Right: Navigation & User */}
+      <div className="flex items-center gap-10">
+        <nav className="flex items-center gap-8">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.name}
+              to={link.path}
+              className={({ isActive }) => `
+                text-[13px] font-medium transition-colors
+                ${isActive ? 'text-kite-orange' : 'text-slate-500 hover:text-kite-orange'}
+              `}
+            >
+              {link.name}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-5 border-l border-slate-100 pl-8">
+          <button className="text-slate-400 hover:text-kite-orange transition-colors">
+            <Bell size={18} />
+          </button>
+          <UserProfile name="Manjunatha R" role="Pro Trader" />
+        </div>
       </div>
     </header>
   );

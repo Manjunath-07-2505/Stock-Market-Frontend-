@@ -5,11 +5,11 @@ import Chatbot from './Chatbot';
 
 const MainLayout = ({ children }) => {
   return (
-    <div className="flex bg-background min-h-screen">
+    <div className="flex bg-[#fbfbfb] min-h-screen">
       <Sidebar />
-      <div className="flex-1 pl-64 flex flex-col">
+      <div className="flex-1 ml-[400px] flex flex-col">
         <Navbar />
-        <main className="flex-1 p-8 overflow-y-auto">
+        <main className="flex-1 px-8 py-6 overflow-y-auto">
           {children}
         </main>
         <Chatbot />

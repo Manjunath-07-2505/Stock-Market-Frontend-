@@ -25,7 +25,7 @@ ChartJS.register(
   Filler
 );
 
-const PriceChart = ({ data, type = 'line', color = '#0ea5e9' }) => {
+const PriceChart = ({ data = [], type = 'line', color = '#387ed1', showFill = true }) => {
   const options = {
     responsive: true,
     maintainAspectRatio: false,
@@ -36,10 +36,10 @@ const PriceChart = ({ data, type = 'line', color = '#0ea5e9' }) => {
       tooltip: {
         mode: 'index',
         intersect: false,
-        backgroundColor: '#1e293b',
-        titleColor: '#94a3b8',
-        bodyColor: '#f8fafc',
-        borderColor: 'rgba(255, 255, 255, 0.1)',
+        backgroundColor: '#fff',
+        titleColor: '#64748b',
+        bodyColor: '#1e293b',
+        borderColor: '#e2e8f0',
         borderWidth: 1,
         padding: 12,
         boxPadding: 4,
@@ -52,18 +52,19 @@ const PriceChart = ({ data, type = 'line', color = '#0ea5e9' }) => {
           drawBorder: false,
         },
         ticks: {
-          color: '#64748b',
+          color: '#cbd5e1',
           font: { size: 10 },
         },
       },
       y: {
         grid: {
-          color: 'rgba(255, 255, 255, 0.05)',
+          color: '#f1f5f9',
           drawBorder: false,
         },
         ticks: {
-          color: '#64748b',
+          color: '#cbd5e1',
           font: { size: 10 },
+          callback: (value) => value >= 1000 ? (value / 1000).toFixed(0) + 'k' : value
         },
       },
     },
@@ -78,11 +79,12 @@ const PriceChart = ({ data, type = 'line', color = '#0ea5e9' }) => {
     labels: data.map(d => d.time),
     datasets: [
       {
-        fill: type === 'line',
+        fill: showFill,
         label: 'Price',
         data: data.map(d => d.price),
         borderColor: color,
         backgroundColor: (context) => {
+          if (!showFill) return 'transparent';
           const chart = context.chart;
           const { ctx, chartArea } = chart;
           if (!chartArea) return null;
@@ -97,7 +99,7 @@ const PriceChart = ({ data, type = 'line', color = '#0ea5e9' }) => {
         pointHoverBackgroundColor: color,
         pointHoverBorderColor: '#fff',
         pointHoverBorderWidth: 2,
-        tension: 0.2,
+        tension: 0.3,
       },
     ],
   };
